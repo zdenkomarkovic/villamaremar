@@ -38,8 +38,7 @@ export const PRICING_QUERY = groq`
     r2low, r2high,
     r3low, r3high,
     r4low, r4high,
-    r5low, r5high,
-    r6low, r6high
+    r5low, r5high
   }
 `
 

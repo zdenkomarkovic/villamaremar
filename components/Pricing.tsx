@@ -7,21 +7,38 @@ import type { Cenovnik } from '@/types/pricing'
 
 // Hardkodirane cijene kao fallback
 const DEFAULT: Required<Cenovnik> = {
-  r1low: '80',  r1high: '95',
-  r2low: '65',  r2high: '70',
-  r3low: '50',  r3high: '55',
-  r4low: '70',  r4high: '90',
-  r5low: '60',  r5high: '70',
-  r6low: '40 / 46', r6high: '45 / 56',
+  r1low: '75', r1high: '98',
+  r2low: '64', r2high: '74',
+  r3low: '60', r3high: '70',
+  r4low: '46', r4high: '56',
+  r5low: '54', r5high: '66',
+}
+
+const SEA_VIEW = {
+  nameSr: 'Veliki balkon, direktan pogled na more',
+  nameEn: 'Big balcony with direct sea view',
+  nameRu: 'Большой балкон, прямой вид на море',
+  nameDe: 'Großer Balkon mit direktem Meerblick',
+}
+const SIDE_VIEW = {
+  nameSr: 'Bočni balkon i bočni pogled na more',
+  nameEn: 'Side balcony and side sea view',
+  nameRu: 'Боковой балкон и боковой вид на море',
+  nameDe: 'Seitlicher Balkon und seitlicher Meerblick',
+}
+const NO_BALCONY = {
+  nameSr: 'Bez balkona',
+  nameEn: 'Without balcony',
+  nameRu: 'Без балкона',
+  nameDe: 'Ohne Balkon',
 }
 
 const ROWS = [
-  { key: 'r1', capacity: 'Max 3', extra: '2 adl + 1 chd <12y', nameSr: 'Studio sa velikim balkonom i direktnim pogledom na more', nameEn: 'Studio with big balcony and direct sea view',     nameRu: 'Студия с большим балконом и прямым видом на море',   nameDe: 'Studio mit großem Balkon und direktem Meerblick',  highlight: true },
-  { key: 'r2', capacity: 'Max 3', extra: '2 adl + 1 chd <12y', nameSr: 'Studio sa balkonom i bočnim pogledom na more',           nameEn: 'Studio with balcony and side sea view',           nameRu: 'Студия с балконом и боковым видом на море',          nameDe: 'Studio mit Balkon und seitlichem Meerblick',       highlight: false },
-  { key: 'r3', capacity: 'Max 3', extra: null,                  nameSr: 'Studio bez balkona',                                    nameEn: 'Studio without balcony',                         nameRu: 'Студия без балкона',                                 nameDe: 'Studio ohne Balkon',                               highlight: false },
-  { key: 'r4', capacity: 'Max 2', extra: null,                  nameSr: 'Studio sa velikim balkonom i direktnim pogledom na more', nameEn: 'Studio with big balcony and direct sea view',    nameRu: 'Студия с большим балконом и прямым видом на море',   nameDe: 'Studio mit großem Balkon und direktem Meerblick',  highlight: true },
-  { key: 'r5', capacity: 'Max 2', extra: null,                  nameSr: 'Studio sa balkonom i bočnim pogledom na more',           nameEn: 'Studio with balcony and side sea view',           nameRu: 'Студия с балконом и боковым видом на море',          nameDe: 'Studio mit Balkon und seitlichem Meerblick',       highlight: false },
-  { key: 'r6', capacity: 'Max 2', extra: null,                  nameSr: 'Studio / Soba bez balkona',                             nameEn: 'Studio / Room without balcony',                  nameRu: 'Студия / Комната без балкона',                       nameDe: 'Studio / Zimmer ohne Balkon',                      highlight: false },
+  { key: 'r1', type: 'DBL',          ...SEA_VIEW,   highlight: true },
+  { key: 'r2', type: 'DBL superior', ...SIDE_VIEW,  highlight: false },
+  { key: 'r3', type: 'DBL standard', ...SIDE_VIEW,  highlight: false },
+  { key: 'r4', type: 'DBL',          ...NO_BALCONY, highlight: false },
+  { key: 'r5', type: '2+1',          ...NO_BALCONY, highlight: false },
 ]
 
 const NAME_KEYS = { sr: 'nameSr', en: 'nameEn', ru: 'nameRu', de: 'nameDe' } as const
@@ -68,7 +85,7 @@ export default function Pricing({ cenovnik }: { cenovnik?: Cenovnik | null }) {
         >
           {/* Header tabele */}
           <div className="grid grid-cols-[1fr_2fr_1fr_1fr] bg-[var(--color-sea-800)] text-white/70 text-xs font-semibold uppercase tracking-widest">
-            <div className="px-5 py-4 border-r border-white/10">{t.pricing.capacity}</div>
+            <div className="px-5 py-4 border-r border-white/10"></div>
             <div className="px-5 py-4 border-r border-white/10">{t.pricing.studioType}</div>
             <div className="px-5 py-4 border-r border-white/10 text-center leading-snug">{t.pricing.seasonLow}</div>
             <div className="px-5 py-4 text-center leading-snug">{t.pricing.seasonHigh}</div>
@@ -86,8 +103,7 @@ export default function Pricing({ cenovnik }: { cenovnik?: Cenovnik | null }) {
                 className={`grid grid-cols-[1fr_2fr_1fr_1fr] border-t border-white/10 ${i % 2 === 0 ? 'bg-white/5' : ''}`}
               >
                 <div className="px-5 py-4 border-r border-white/10 flex flex-col justify-center">
-                  <span className="text-white font-semibold text-sm">{row.capacity}</span>
-                  {row.extra && <span className="text-white/50 text-xs mt-0.5">{row.extra}</span>}
+                  <span className="text-white font-semibold text-sm">{row.type}</span>
                 </div>
                 <div className="px-5 py-4 border-r border-white/10 flex flex-col justify-center gap-0.5">
                   <span className="text-white font-semibold text-sm leading-snug">{getRowName(row, lang)}</span>
@@ -120,8 +136,7 @@ export default function Pricing({ cenovnik }: { cenovnik?: Cenovnik | null }) {
                   <div className="flex items-start justify-between gap-3">
                     <p className="text-white font-semibold text-sm leading-snug">{getRowName(row, lang)}</p>
                     <div className="shrink-0 bg-[var(--color-sea-800)] rounded-lg px-3 py-1 text-center">
-                      <span className="text-white/60 text-xs block">{row.capacity}</span>
-                      {row.extra && <span className="text-white/40 text-xs">{row.extra}</span>}
+                      <span className="text-white/80 text-xs font-semibold">{row.type}</span>
                     </div>
                   </div>
                 </div>
@@ -150,6 +165,15 @@ export default function Pricing({ cenovnik }: { cenovnik?: Cenovnik | null }) {
           <p className="text-white/50 text-sm">{t.pricing.childrenNote}</p>
           <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-5">
             <p className="text-[var(--color-sand-300)] font-semibold text-sm uppercase tracking-wide mb-3">
+              {t.pricing.extraBedTitle}
+            </p>
+            <div className="flex flex-col gap-2">
+              <span className="text-white/80 text-sm">{t.pricing.extraBedSuperior}</span>
+              <span className="text-white/80 text-sm">{t.pricing.extraBedSeaView}</span>
+            </div>
+          </div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-5">
+            <p className="text-[var(--color-sand-300)] font-semibold text-sm uppercase tracking-wide mb-3">
               {t.pricing.taxTitle}
             </p>
             <div className="flex flex-col sm:flex-row gap-2 sm:gap-6">
@@ -157,6 +181,32 @@ export default function Pricing({ cenovnik }: { cenovnik?: Cenovnik | null }) {
               <span className="text-white/80 text-sm">{t.pricing.taxChild}</span>
               <span className="text-white/80 text-sm font-semibold">{t.pricing.taxChildFree}</span>
             </div>
+          </div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-5">
+            <p className="text-[var(--color-sand-300)] font-semibold text-sm uppercase tracking-wide mb-3">
+              {t.pricing.includedTitle}
+            </p>
+            <p className="text-white/80 text-sm leading-relaxed">{t.pricing.includedText}</p>
+          </div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl px-6 py-5">
+            <p className="text-[var(--color-sand-300)] font-semibold text-sm uppercase tracking-wide mb-3">
+              {t.info.title}
+            </p>
+            <ul className="flex flex-col gap-2 list-disc pl-4 text-white/80 text-sm leading-relaxed">
+              <li>{t.info.checkIn}</li>
+              <li>{t.info.checkOut}</li>
+              <li>{t.info.earlyCheckin}</li>
+              <li>{t.info.lateCheckout}. {t.info.lateCheckoutFull}</li>
+              <li>{t.info.linen}</li>
+              <li>{t.info.parking}</li>
+            </ul>
+          </div>
+          <div className="text-center flex flex-col gap-1 pt-3">
+            <p className="font-serif text-xl text-white italic">{t.info.welcome}</p>
+            <a href="mailto:villa.maremar@gmail.com" className="text-[var(--color-sand-300)] text-sm hover:underline">
+              villa.maremar@gmail.com
+            </a>
+            <p className="text-white/50 text-sm">Villa Mare Mar · {t.location.address}</p>
           </div>
         </motion.div>
       </div>
