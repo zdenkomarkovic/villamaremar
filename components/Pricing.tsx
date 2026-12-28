@@ -34,11 +34,11 @@ const NO_BALCONY = {
 }
 
 const ROWS = [
-  { key: 'r1', type: 'DBL',          ...SEA_VIEW,   highlight: true },
-  { key: 'r2', type: 'DBL superior', ...SIDE_VIEW,  highlight: false },
-  { key: 'r3', type: 'DBL standard', ...SIDE_VIEW,  highlight: false },
-  { key: 'r4', type: 'DBL',          ...NO_BALCONY, highlight: false },
-  { key: 'r5', type: '2+1',          ...NO_BALCONY, highlight: false },
+  { key: 'r1', type: 'DBL',          ...SEA_VIEW },
+  { key: 'r2', type: 'DBL superior', ...SIDE_VIEW },
+  { key: 'r3', type: 'DBL standard', ...SIDE_VIEW },
+  { key: 'r4', type: 'DBL',          ...NO_BALCONY },
+  { key: 'r5', type: '2+1',          ...NO_BALCONY },
 ]
 
 const NAME_KEYS = { sr: 'nameSr', en: 'nameEn', ru: 'nameRu', de: 'nameDe' } as const
@@ -109,10 +109,10 @@ export default function Pricing({ cenovnik }: { cenovnik?: Cenovnik | null }) {
                   <span className="text-white font-semibold text-sm leading-snug">{getRowName(row, lang)}</span>
                 </div>
                 <div className="px-5 py-4 border-r border-white/10 flex items-center justify-center">
-                  <span className={`text-xl font-bold ${row.highlight ? 'text-[var(--color-sand-300)]' : 'text-white'}`}>{low}</span>
+                  <span className="text-xl font-bold text-white">{low}</span>
                 </div>
                 <div className="px-5 py-4 flex items-center justify-center">
-                  <span className={`text-xl font-bold ${row.highlight ? 'text-[var(--color-coral-500)]' : 'text-white'}`}>{high}</span>
+                  <span className="text-xl font-bold text-white">{high}</span>
                 </div>
               </motion.div>
             )
@@ -143,11 +143,11 @@ export default function Pricing({ cenovnik }: { cenovnik?: Cenovnik | null }) {
                 <div className="grid grid-cols-2 gap-3">
                   <div className="bg-[var(--color-sea-800)]/60 rounded-xl px-3 py-2 text-center">
                     <p className="text-white/50 text-xs mb-1">{t.pricing.seasonLow}</p>
-                    <p className={`text-lg font-bold ${row.highlight ? 'text-[var(--color-sand-300)]' : 'text-white'}`}>{low} €</p>
+                    <p className="text-lg font-bold text-white">{low} €</p>
                   </div>
                   <div className="bg-[var(--color-sea-800)]/60 rounded-xl px-3 py-2 text-center">
                     <p className="text-white/50 text-xs mb-1">{t.pricing.seasonHigh}</p>
-                    <p className={`text-lg font-bold ${row.highlight ? 'text-[var(--color-coral-500)]' : 'text-white'}`}>{high} €</p>
+                    <p className="text-lg font-bold text-white">{high} €</p>
                   </div>
                 </div>
               </motion.div>
